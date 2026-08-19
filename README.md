@@ -92,16 +92,16 @@ Proje temel olarak aşağıdaki yapıyı takip etmektedir:
                               │
               ┌───────────────┘
               ▼
-                    ┌─────────────────┐
-                    │ Final Response  │
-                    └─────────────────┘
+           ┌─────────────────┐
+           │ Final Response  │
+           └─────────────────┘
 
+```
 AI Agent, kullanıcının sorusunu değerlendirerek uygun aracı seçmektedir.
 
 Genel sorular → general_question_tool
 RKT-MIL-STD-001 ile ilgili teknik sorular → mil_std_rag_tool
 Önceki konuşmalardan yararlanılabilecek durumlar → Conversation Memory
-```
 
 ## 1️⃣ LLM Pratiği
 
@@ -138,7 +138,6 @@ Temel LLM uygulamasını çalıştırmak için:
 python main.py
 ```
 Bu aşamada Gemini modeline bir sistem prompt'u ve kullanıcı mesajı gönderilerek temel bir soru-cevap uygulaması oluşturulmuştur.
----
 
 ## 2️⃣ RAG (Retrieval-Augmented Generation)
 
@@ -192,7 +191,6 @@ python rag.py
 RAG sistemi, kullanıcının sorusuna semantik olarak en yakın doküman parçalarını retriever aracılığıyla bulur ve bu parçaları LLM'e context olarak gönderir.
 
 Bu yapı sayesinde LLM, kullanıcı sorusuyla ilgili bilgileri sağlanan dokümanlardan retrieval yöntemiyle alarak yanıt üretirken bu bilgileri context olarak kullanabilmektedir.
----
 
 ## 3️⃣ Memory
 
@@ -203,6 +201,7 @@ Agent'ın konuşma geçmişini koruyabilmesi için LangGraph InMemorySaver check
 Memory sayesinde model, konuşmanın önceki bölümlerindeki bilgileri dikkate alarak daha bağlamsal cevaplar üretebilir.
 
 Temel yapı:
+```text
 User Message
       ↓
 Conversation State
@@ -212,6 +211,7 @@ AI Agent
 Previous Messages
       ↓
 Context-aware Response
+```
 
 Conversation state, thread_id üzerinden yönetilerek aynı konuşma içerisindeki önceki mesajların korunması sağlanmaktadır.
 
@@ -223,11 +223,11 @@ Son aşamada LLM'in yalnızca cevap üretmesi yerine **araç kullanabilen bir AI
 
 Agent yapısında:
 
-LLM
-Tools
-RAG
-Memory
-LangGraph
+- LLM
+- Tools
+- RAG
+- Memory
+- LangGraph
 
 bir araya getirilmiştir.
 
@@ -275,15 +275,14 @@ Genel bilgi, günlük yaşam, yazılım, teknoloji, eğitim ve teknik dokümanla
 RKT-MIL-STD-001 teknik dokümanıyla ilgili sorular için kullanılır.
 
 Örneğin:
-
-Çalışma sıcaklığı
-Depolama sıcaklığı
-Nem dayanımı
-Titreşim testi
-Mekanik şok
-Rakım gereksinimleri
-Güç gereksinimleri
-Test sonrası kabul kriterleri
+- Çalışma sıcaklığı
+- Depolama sıcaklığı
+- Nem dayanımı
+- Titreşim testi
+- Mekanik şok
+- Rakım gereksinimleri
+- Güç gereksinimleri
+- Test sonrası kabul kriterleri
 
 gibi konularda bu tool kullanılır.
 
@@ -297,9 +296,9 @@ python agent.py
 ## Tool Seçim Mantığı
 
 Agent, kullanıcının sorusunu değerlendirerek uygun tool'u seçmektedir.
-Örneğin:
-Kullanıcı:
-"Elektronik kontrol biriminin maksimum çalışma sıcaklığı kaç derecedir?"
+Örneğin;
+```text
+Kullanıcı: "Elektronik kontrol biriminin maksimum çalışma sıcaklığı kaç derecedir?"
 
                 ↓
 
@@ -321,10 +320,11 @@ Kullanıcı:
                 ↓
      "Maksimum çalışma sıcaklığı
             +85 °C'dir."
+```
 
 Genel bir soru geldiğinde ise:
-Kullanıcı:
-"Python'da liste nasıl oluşturulur?"
+```text
+Kullanıcı: "Python'da liste nasıl oluşturulur?"
 
                 ↓
 
@@ -341,6 +341,7 @@ Kullanıcı:
              Gemini
                 ↓
              Answer
+```
 
 Bu yapı sayesinde farklı soru türleri için farklı bilgi kaynakları ve işlemler kullanılabilmektedir.
 
@@ -410,14 +411,14 @@ kapsamında geliştirilmiştir.
 
 Workshop boyunca temel LLM kullanımından başlayarak;
 
-LLM
-Prompt Engineering
-Embeddings
-Vector Database
-RAG
-Memory
-Tool Calling
-AI Agents
+- LLM
+- Prompt Engineering
+- Embeddings
+- Vector Database
+- RAG
+- Memory
+- Tool Calling
+- AI Agents
 
 kavramları üzerinde çalışılmış ve bu teknolojiler tek bir proje içerisinde bir araya getirilmiştir.
 
